@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Care, Their Algorithm</title>
+<meta name="description" content="A patient's guide to AI insurance denials: a 2-minute video, what can go wrong, and what to do if you're denied.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Your Care, Their Algorithm">
+<meta property="og:description" content="A patient's guide to AI insurance denials: what can go wrong, and what to do if you're denied.">
+<meta property="og:url" content="https://msagbohan1.github.io/your-care-their-algorithm/">
+<meta property="og:image" content="https://msagbohan1.github.io/your-care-their-algorithm/images/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Your doctor says you need care. Your insurer says no. A patient's guide to AI insurance denials.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Serif:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#111d30;--teal:#005a5b;--rust:#b54714;--mint:#e0eeed;--peach:#f8ebe3;--ink:#16202e;--soft:#46525f;--line:#cbd8d7}
+*{box-sizing:border-box}
+body{margin:0;font:400 1.0625rem/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#fff}
+h1,h2,h3{margin:0;text-wrap:balance}
+h1,h2{font-family:"Noto Serif",Cambria,Georgia,serif;font-weight:700;letter-spacing:-.012em;line-height:1.16}
+h1{font-size:clamp(2rem,4.8vw,3.3rem)}
+h1 span{display:block}
+h1 .no{color:var(--rust)} h1 .pc{color:var(--teal)}
+h1 span+span{margin-top:.38em}
+h2{font-size:clamp(1.6rem,3vw,2.2rem)}
+h3{font-size:1.1rem;font-weight:700;line-height:1.35}
+p{margin:0;max-width:64ch}
+a{color:var(--teal);font-weight:600}
+:focus-visible{outline:3px solid #d98b1f;outline-offset:3px}
+.w{max-width:1080px;margin:0 auto;padding:0 24px}
+section{padding:clamp(48px,7vw,84px) 0}
+.sub{margin-top:14px;color:var(--soft)}
+.hero{padding-top:clamp(36px,5vw,64px)}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(36px,7vw,96px);align-items:center}
+.hero .lead{margin-top:30px;font-size:1.15rem}
+.hero .by{margin-top:14px;color:var(--soft)}
+video{display:block;width:100%;aspect-ratio:9/16;background:var(--navy);border-radius:10px}
+.go{display:inline-block;margin-top:28px;background:var(--teal);color:#fff;text-decoration:none;padding:13px 22px;border-radius:6px}
+.go:hover{background:#00484a}
+.navy{background:var(--navy);color:#f2f6f8}
+.navy .sub{color:#c4d2dc}
+.appeal{display:grid;grid-template-columns:300px minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:center}
+.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:8px}
+.dots i{aspect-ratio:1;border-radius:50%;background:#46556a}
+.dots .w1{background:#7fd0c8}.dots .l1{background:#f0a07a}
+.key{list-style:none;margin:24px 0 0;padding:0}
+.key li{display:flex;gap:12px;align-items:baseline;margin-top:8px}
+.key i{flex:none;width:12px;height:12px;border-radius:50%}
+.small{font-size:.94rem}
+ol.steps{list-style:none;counter-reset:s;margin:30px 0 0;padding:0;max-width:760px}
+.steps li{counter-increment:s;position:relative;padding:0 0 26px 62px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:-3px;width:40px;height:40px;border-radius:50%;background:var(--teal);color:#fff;font-weight:700;display:grid;place-items:center}
+.steps p{color:var(--soft);margin-top:4px}
+.letter{background:#fff;border:1px solid var(--line);border-radius:6px;padding:24px 26px;margin-top:10px;max-width:760px}
+.letter p+p{margin-top:12px}
+button{font:inherit;font-weight:600;cursor:pointer;border-radius:6px}
+.copy{margin-top:20px;background:#fff;color:var(--teal);border:1.5px solid var(--teal);padding:10px 18px}
+.copy:hover{background:var(--mint)}
+.mint{background:var(--mint)}
+fieldset{border:0;margin:28px 0 0;padding:0;min-width:0}
+legend{padding:0;font-weight:700;margin-bottom:12px}
+.pick{display:flex;flex-wrap:wrap;gap:10px}
+.pick label{position:relative}
+.pick input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.pick span{display:block;padding:11px 18px;border:1.5px solid var(--teal);border-radius:6px;color:var(--teal);font-weight:600;background:#fff}
+.pick input:checked+span{background:var(--teal);color:#fff}
+.pick input:focus-visible+span{outline:3px solid #d98b1f;outline-offset:3px}
+.ans{margin-top:24px;padding-top:20px;border-top:2px solid var(--teal);max-width:720px;min-height:9.5em}
+.ans p{margin-top:8px}
+.wrong{background:var(--peach)}
+dl{margin:32px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:32px clamp(32px,6vw,72px)}
+dt{font-weight:700;font-size:1.12rem;color:#8f3508}
+dd{margin:6px 0 0;max-width:52ch}
+dd small{display:block;margin-top:6px;color:#5f4a40;font-size:.9rem}
+.more{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,80px)}
+.links{margin-top:18px;border-top:1px solid var(--line)}
+.links a{display:block;padding:14px 0;border-bottom:1px solid var(--line)}
+.links span{display:block;font-weight:400;color:var(--soft);font-size:.95rem}
+details{margin-top:18px}
+summary{cursor:pointer;font-weight:600;color:var(--teal)}
+details ul{margin:14px 0 0;padding-left:1.1em;font-size:.94rem;color:var(--soft)}
+details li{margin-bottom:9px;overflow-wrap:anywhere}
+footer{padding:34px 0 44px;font-size:.97rem}
+footer p+p{margin-top:8px;color:#c4d2dc}
+@media(max-width:800px){.hero .w,.appeal,.more,dl{grid-template-columns:minmax(0,1fr)}.hero video{max-width:340px;margin:0 auto}.dots{max-width:300px}}
+@media(max-width:480px){.w{padding:0 18px}.letter{padding:20px 18px}}
+</style>
+</head>
+<body>
+<main>
+<section class="hero"><div class="w">
+  <div>
+    <h1><span>Your doctor says you need care.</span><span class="no">Your insurer says no.</span><span class="pc">And a computer may have helped decide.</span></h1>
+    <p class="lead">Your Care, Their Algorithm explains how insurers use AI to review requests for care, what can go wrong, and what you can do about it.</p>
+    <p class="by">By Myriam Sagbohan</p>
+    <a class="go" href="#denied">See what to do if you're denied</a>
+  </div>
+  <video controls preload="metadata" playsinline poster="images/poster.jpg" aria-label="When an Algorithm Says No to Your Care, a 2-minute explainer video"><source src="video/When_an_Algorithm_Says_No.mp4" type="video/mp4">Your browser can't play this video. <a href="video/When_an_Algorithm_Says_No.mp4">Download it here.</a></video>
+</div></section>
+
+<section class="navy"><div class="w appeal">
+  <div class="dots" id="dots" role="img" aria-label="Of every 100 denials, about 88 are never appealed. About 12 are appealed, and about 9 or 10 of those are overturned."></div>
+  <div>
+    <h2>Few people appeal. Most who do, win.</h2>
+    <p class="sub">Each dot is 1 in every 100 prior authorization denials in Medicare Advantage in 2024.</p>
+    <ul class="key">
+      <li><i style="background:#46556a"></i>Never appealed</li>
+      <li><i style="background:#7fd0c8"></i>Appealed, and the denial was overturned fully or partly</li>
+      <li><i style="background:#f0a07a"></i>Appealed, and the denial stood</li>
+    </ul>
+    <p class="sub small">Insurers denied 4.1 million requests fully or partly. Only 11.5% of denials were appealed, and 80.7% of those appeals succeeded. Rounded to whole dots. Source: KFF, 2026.</p>
+  </div>
+</div></section>
+
+<section id="denied"><div class="w">
+  <h2>If you're denied</h2>
+  <ol class="steps">
+    <li><h3>Ask why, in writing</h3><p>Request the specific reason and the criteria used to deny your care.</p></li>
+    <li><h3>Ask if AI was used</h3><p>Ask whether software helped make the decision, and who reviewed it.</p></li>
+    <li><h3>Ask for the format you need</h3><p>Many insurers must offer Braille, large print and interpreters for free.</p></li>
+    <li><h3>Appeal, with help</h3><p>Ask your doctor to support your appeal, and check your denial letter for the deadline. On Medicare? Your <a href="https://www.shiphelp.org/">State Health Insurance Assistance Program</a> offers free help.</p></li>
+  </ol>
+  <h3>A message you can send your insurer</h3>
+  <div class="letter" id="letter">
+    <p>I am writing about the denial of my request for [care or service], dated [date]. My member ID is [number].</p>
+    <p>Please send me, in writing: the specific reason for the denial; the criteria used to make the decision; whether an algorithm, AI or other software was used, and how; and the qualifications of the person who reviewed my case.</p>
+    <p>Please also tell me how to appeal and the deadline for doing so.</p>
+  </div>
+  <button class="copy" id="copy" type="button">Copy message</button>
+</div></section>
+
+<section class="mint"><div class="w">
+  <h2>Who can change the rules for your plan?</h2>
+  <p class="sub">It depends on where your coverage comes from.</p>
+  <fieldset><legend>My plan is</legend><div class="pick" id="pick">
+    <label><input type="radio" name="p" value="0" checked><span>From a large employer</span></label>
+    <label><input type="radio" name="p" value="1"><span>Medicare or Medicare Advantage</span></label>
+    <label><input type="radio" name="p" value="2"><span>Marketplace or Medicaid</span></label>
+    <label><input type="radio" name="p" value="3"><span>I'm not sure</span></label>
+  </div></fieldset>
+  <div class="ans" id="ans" aria-live="polite"></div>
+</div></section>
+
+<section class="wrong"><div class="w">
+  <h2>What can go wrong</h2>
+  <dl>
+    <div><dt>Biased shortcuts</dt><dd>One health algorithm used past spending to stand in for how sick people were. It underestimated how sick Black patients were.<small>Obermeyer et al., 2019</small></dd></div>
+    <div><dt>Rubber-stamp review</dt><dd>People tend to trust the computer. A human in the loop only helps if they truly judge your case.<small>Bogen &amp; Rieke, 2018; Gillis, 2022</small></dd></div>
+    <div><dt>No explanation</dt><dd>You can't fight a decision you don't understand, or don't know a machine helped make.<small>White House OSTP, 2022</small></dd></div>
+    <div><dt>No one is accountable</dt><dd>The insurer, the software company and the reviewer can each blame the others.<small>Cruft, Liao &amp; Renzo, 2015</small></dd></div>
+  </dl>
+</div></section>
+
+<section><div class="w more">
+  <div>
+    <h2>Having a person sign off isn't enough</h2>
+    <p class="sub">AI can have a place in health insurance. But every denial should get real clinical review, say when software was involved and why care was denied, and be open to independent audits.</p>
+    <p class="sub">Some rules are changing. In 2026, states including Iowa, Alabama, Utah, Georgia and Washington passed laws on how insurers use AI.</p>
+    <details><summary>See all sources</summary><ul>
+      <li><a href="https://www.beckerspayer.com/policy-updates/7-ai-health-insurance-state-laws-passed-in-2026/">Becker's Payer Issues. (2026). 7 AI health insurance state laws passed in 2026.</a></li>
+      <li>Bogen, M., &amp; Rieke, A. (2018). Help wanted: An examination of hiring algorithms, equity, and bias. Upturn.</li>
+      <li>Centers for Medicare &amp; Medicaid Services. (2024, February 6). Frequently asked questions related to coverage criteria and utilization management requirements in CMS final rule (CMS-4201-F).</li>
+      <li>Chen, B. J., &amp; Metcalf, J. (2024). Explainer: A sociotechnical approach to AI policy. Data &amp; Society.</li>
+      <li>Cruft, R., Liao, S. M., &amp; Renzo, M. (Eds.). (2015). Philosophical foundations of human rights. Oxford University Press.</li>
+      <li>Gillis, T. (2022, September). Regulating for "humans-in-the-loop." ECGI Blog.</li>
+      <li>KFF. (2025, October 22). 2025 Employer Health Benefits Survey.</li>
+      <li><a href="https://www.kff.org/medicare/medicare-advantage-insurers-made-nearly-53-million-prior-authorization-determinations-in-2024/">KFF. (2026, January 28). Medicare Advantage insurers made nearly 53 million prior authorization determinations in 2024.</a></li>
+      <li>Mehta, M. (2026, January). AI bias: 16 real AI bias examples &amp; mitigation guide. Crescendo.</li>
+      <li>Obermeyer, Z., Powers, B., Vogeli, C., &amp; Mullainathan, S. (2019). Dissecting racial bias in an algorithm used to manage the health of populations. Science, 366, 447–453.</li>
+      <li>Ojewale, V., Steed, R., Vecchione, B., Birhane, A., &amp; Raji, I. D. (2025). Towards AI accountability infrastructure: Gaps and opportunities in AI audit tooling. CHI 2025.</li>
+      <li>Selbst, A. D. Algorithmic impact assessments.</li>
+      <li>U.S. Department of Health and Human Services. (2024, May 6). Nondiscrimination in health programs and activities. Federal Register, 89(88), 37522–37703.</li>
+      <li>White House Office of Science and Technology Policy. (2022). Blueprint for an AI Bill of Rights.</li>
+    </ul></details>
+  </div>
+  <div>
+    <h2>Keep and share</h2>
+    <div class="links">
+      <a href="docs/When_an_Algorithm_Says_No_Guide.pdf">Illustrated guide<span>5 pages you can print or save (PDF)</span></a>
+      <a href="https://msagbohan1.github.io/before-care/">Before Care<span>See possible approvals and costs before an appointment. A demo with sample plans.</span></a>
+      <a href="https://msagbohan1.github.io/coverage-navigator/">Coverage Navigator<span>A demo that helps staff catch coverage problems early.</span></a>
+    </div>
+  </div>
+</div></section>
+</main>
+<footer class="navy"><div class="w">
+  <p><strong>Myriam Sagbohan</strong>, Brown University. Final project for DSIO 2120, Fall 2026.</p>
+  <p>General information, not legal, medical or insurance advice. Rules and deadlines depend on your plan and state.</p>
+</div></footer>
+<script>
+(function(){
+const $=i=>document.getElementById(i);
+$('dots').innerHTML=Array.from({length:100},(_,i)=>'<i class="'+(i>=98?'l1':i>=89?'w1':'')+'"></i>').join('');
+const A=[['Contact your members of Congress','Large-employer plans are often governed by a federal law called ERISA, so state insurance laws may not apply to them.'],
+['Contact your members of Congress, or call 1-800-MEDICARE','These plans are federally regulated. In Medicare Advantage, federal rules say an algorithm\'s prediction alone can\'t justify a denial.'],
+['Contact your state legislator and your state insurance department','States have more say over these plans, and several passed laws in 2026 on how insurers use AI.'],
+['Ask HR one question: "Is our plan self-funded?"','If the answer is yes, federal law usually applies, so contact your members of Congress. Some small-employer plans are self-funded too. If you don\'t get coverage through a job, call the number on your insurance card and ask what type of plan you have.']];
+const show=v=>{$('ans').innerHTML='<h3>'+A[v][0]+'</h3><p>'+A[v][1]+'</p>'+(v<3?'<p>Ask for real clinical review, clear explanations and independent audits.</p>':'')};
+$('pick').addEventListener('change',e=>show(+e.target.value));
+document.querySelector('[name=p]').checked=true; show(0);
+$('copy').addEventListener('click',async()=>{const t=[...$('letter').children].map(p=>p.textContent).join('\n\n');let ok=true;
+ try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}
+ $('copy').textContent=ok?'Message copied':'Select the text above to copy it';setTimeout(()=>$('copy').textContent='Copy message',2500)});
+})();
+</script>
+</body>
+</html>
